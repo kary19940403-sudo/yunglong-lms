@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>永隆工程 — 學習平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary:   #0e7490;
+    --primary-d: #0a5f75;
+    --primary-l: #22d3ee;
+    --accent:    #06b6d4;
+    --accent2:   #10b981;
+    --sky:       #e0f7fa;
+    --sky2:      #ccfbf1;
+    --ink:       #0f2027;
+    --muted:     #607d8b;
+    --border:    #b2ebf2;
+    --paper:     #f0fdfe;
+    --white:     #ffffff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display:none; }
+
+  /* ══════════════════════════════
+     LOGIN PAGE
+  ══════════════════════════════ */
+  #login-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .login-left {
+    background: linear-gradient(145deg, #0a3d52 0%, #0e7490 55%, #06b6d4 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* decorative circles */
+  .login-left::before {
+    content:'';
+    position:absolute; top:-80px; right:-80px;
+    width:320px; height:320px; border-radius:50%;
+    background: radial-gradient(circle, rgba(34,211,238,.25) 0%, transparent 70%);
+  }
+  .login-left::after {
+    content:'';
+    position:absolute; bottom:-100px; left:-60px;
+    width:360px; height:360px; border-radius:50%;
+    background: radial-gradient(circle, rgba(16,185,129,.2) 0%, transparent 70%);
+  }
+
+  .brand-logo {
+    display:flex; align-items:center; gap:14px;
+    position:relative; z-index:1;
+  }
+  .brand-icon {
+    width:48px; height:48px;
+    background: rgba(255,255,255,.18);
+    border: 2px solid rgba(255,255,255,.35);
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px;
+  }
+  .brand-name { font-size:1.05rem; font-weight:900; color:#fff; letter-spacing:.06em; }
+  .brand-sub  { font-size:.68rem; color:rgba(255,255,255,.65); letter-spacing:.1em; }
+
+  .login-hero { position:relative; z-index:1; }
+  .login-hero h1 {
+    font-size:3rem; font-weight:900; color:#fff;
+    line-height:1.15; margin-bottom:18px;
+  }
+  .login-hero h1 span { color: var(--primary-l); }
+  .login-hero p { color:rgba(255,255,255,.72); font-size:.95rem; line-height:1.75; max-width:320px; }
+
+  .login-stats { display:flex; gap:36px; position:relative; z-index:1; }
+  .stat-item { border-top:2px solid rgba(255,255,255,.3); padding-top:12px; }
+  .stat-num  {
+    font-family:'Space Mono',monospace;
+    font-size:1.8rem; font-weight:700; color:#fff;
+  }
+  .stat-label { font-size:.68rem; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:.1em; }
+
+  .login-right {
+    display:flex; align-items:center; justify-content:center;
+    padding:60px;
+    background: var(--paper);
+  }
+
+  .login-form-box { width:100%; max-width:400px; }
+  .login-form-box h2 { font-size:2rem; font-weight:900; margin-bottom:6px; }
+  .login-form-box > p { color:var(--muted); margin-bottom:36px; font-size:.88rem; }
+
+  .form-group { margin-bottom:18px; }
+  .form-group label {
+    display:block; font-size:.75rem; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase;
+    color:var(--primary-d); margin-bottom:7px;
+  }
+  .form-group input {
+    width:100%; padding:13px 16px;
+    border:2px solid var(--border);
+    background:#fff; border-radius:8px;
+    font-family:'Noto Sans TC',sans-serif; font-size:.95rem; outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .form-group input:focus {
+    border-color:var(--accent);
+    box-shadow: 0 0 0 3px rgba(6,182,212,.15);
+  }
+
+  .dept-select {
+    width:100%; padding:13px 16px;
+    border:2px solid var(--border); background:#fff;
+    border-radius:8px;
+    font-family:'Noto Sans TC',sans-serif; font-size:.95rem;
+    outline:none; cursor:pointer; appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230e7490' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center;
+    transition:border-color .2s;
+  }
+  .dept-select:focus { border-color:var(--accent); }
+
+  .login-btn {
+    width:100%; padding:15px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    color:#fff; border:none; border-radius:8px;
+    font-family:'Noto Sans TC',sans-serif;
+    font-size:1rem; font-weight:700; letter-spacing:.05em;
+    cursor:pointer;
+    transition:opacity .2s, transform .1s;
+    margin-top:10px;
+    box-shadow: 0 4px 16px rgba(14,116,144,.35);
+  }
+  .login-btn:hover { opacity:.92; }
+  .login-btn:active { transform:scale(.99); }
+
+  .login-footer { text-align:center; margin-top:20px; font-size:.78rem; color:var(--muted); }
+
+  /* ══════════════════════════════
+     TOP NAV
+  ══════════════════════════════ */
+  .top-nav {
+    background: linear-gradient(90deg, #0a3d52 0%, var(--primary) 100%);
+    height:62px;
+    display:flex; align-items:center; padding:0 32px; gap:20px;
+    position:sticky; top:0; z-index:100;
+    box-shadow: 0 2px 12px rgba(10,61,82,.4);
+  }
+
+  .nav-brand {
+    display:flex; align-items:center; gap:10px;
+    color:#fff; font-weight:900; font-size:.95rem;
+    cursor:pointer; letter-spacing:.04em;
+  }
+  .nav-icon {
+    width:30px; height:30px;
+    background:rgba(255,255,255,.2);
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center; font-size:15px;
+  }
+
+  .nav-links { display:flex; gap:4px; margin-left:auto; }
+  .nav-link {
+    color:rgba(255,255,255,.65); font-size:.82rem;
+    padding:6px 14px; cursor:pointer;
+    border-radius:6px;
+    transition:all .2s; letter-spacing:.03em;
+  }
+  .nav-link:hover, .nav-link.active {
+    color:#fff; background:rgba(255,255,255,.15);
+  }
+
+  .user-badge {
+    display:flex; align-items:center; gap:10px;
+    background:rgba(255,255,255,.12);
+    padding:6px 14px; border-radius:20px; margin-left:8px;
+  }
+  .user-avatar {
+    width:30px; height:30px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.72rem; font-weight:900; color:#fff;
+  }
+  .user-name { color:#fff; font-size:.82rem; font-weight:700; }
+  .user-avatar-text { font-style: normal; }
+  .user-dept { color:rgba(255,255,255,.6); font-size:.68rem; }
+
+  .logout-btn {
+    background:none; border:1px solid rgba(255,255,255,.3);
+    color:rgba(255,255,255,.7); padding:5px 12px;
+    border-radius:6px; font-size:.75rem; cursor:pointer;
+    font-family:'Noto Sans TC',sans-serif;
+    transition:all .2s; margin-left:6px;
+  }
+  .logout-btn:hover { border-color:#fff; color:#fff; }
+
+  /* ══════════════════════════════
+     HOME PAGE
+  ══════════════════════════════ */
+  #home-page, #course-page { display:none; min-height:100vh; }
+  #home-page.active, #course-page.active { display:flex; flex-direction:column; }
+
+  .home-content {
+    flex:1; padding:36px 48px;
+    max-width:1360px; margin:0 auto; width:100%;
+  }
+
+  /* WELCOME BANNER */
+  .welcome-banner {
+    background: linear-gradient(120deg, #0a3d52 0%, var(--primary) 60%, #06b6d4 100%);
+    border-radius:16px;
+    padding:32px 40px;
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:36px;
+    position:relative; overflow:hidden;
+    box-shadow: 0 8px 32px rgba(14,116,144,.3);
+  }
+  .welcome-banner::before {
+    content:'';
+    position:absolute; right:-40px; top:-40px;
+    width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, rgba(34,211,238,.2) 0%, transparent 70%);
+  }
+  .welcome-banner::after {
+    content:'';
+    position:absolute; right:100px; bottom:-60px;
+    width:180px; height:180px; border-radius:50%;
+    background:radial-gradient(circle, rgba(16,185,129,.15) 0%, transparent 70%);
+  }
+
+  .welcome-text h2 { color:#fff; font-size:1.5rem; font-weight:900; margin-bottom:5px; }
+  .welcome-text h2 span { color:var(--primary-l); }
+  .welcome-text p { color:rgba(255,255,255,.7); font-size:.85rem; }
+
+  .welcome-stats { display:flex; gap:28px; position:relative; z-index:1; }
+  .w-stat {
+    text-align:center;
+    background:rgba(255,255,255,.12);
+    border-radius:12px; padding:14px 22px;
+    backdrop-filter:blur(8px);
+  }
+  .w-stat-num {
+    font-family:'Space Mono',monospace;
+    font-size:1.7rem; font-weight:700; color:#fff; display:block;
+  }
+  .w-stat-label { font-size:.68rem; color:rgba(255,255,255,.65); text-transform:uppercase; letter-spacing:.08em; }
+
+  /* SECTION HEADER */
+  .section-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .section-title { font-size:1.05rem; font-weight:900; letter-spacing:.03em; }
+  .section-tag {
+    font-family:'Space Mono',monospace; font-size:.62rem;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color:#fff; padding:3px 10px; border-radius:20px; letter-spacing:.08em;
+  }
+
+  /* NEWS */
+  .news-grid {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:12px; margin-bottom:44px;
+  }
+  .news-item {
+    background:#fff; border-radius:12px; padding:18px 20px;
+    border:1.5px solid var(--border);
+    cursor:pointer; transition:all .2s;
+    box-shadow: 0 2px 8px rgba(14,116,144,.06);
+  }
+  .news-item:hover {
+    border-color:var(--accent);
+    box-shadow: 0 4px 18px rgba(6,182,212,.18);
+    transform:translateY(-2px);
+  }
+  .news-date { font-family:'Space Mono',monospace; font-size:.62rem; color:var(--muted); margin-bottom:8px; }
+  .news-badge {
+    display:inline-block; font-size:.6rem; font-weight:700;
+    padding:2px 8px; border-radius:20px; letter-spacing:.06em; margin-bottom:8px;
+  }
+  .badge-new   { background:var(--accent);  color:#fff; }
+  .badge-info  { background:var(--primary); color:#fff; }
+  .badge-event { background:var(--accent2); color:#fff; }
+  .news-item h4 { font-size:.88rem; font-weight:700; line-height:1.5; color:var(--ink); }
+
+  /* DEPT COURSES */
+  .dept-section { margin-bottom:20px; border-radius:14px; overflow:hidden; box-shadow:0 2px 12px rgba(14,116,144,.08); }
+
+  .dept-header {
+    display:flex; align-items:center; gap:14px; padding:16px 22px;
+    cursor:pointer; user-select:none;
+    background: linear-gradient(90deg, var(--primary-d) 0%, var(--primary) 100%);
+    transition:opacity .2s;
+  }
+  .dept-header:hover { opacity:.92; }
+
+  .dept-icon {
+    width:38px; height:38px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; background:rgba(255,255,255,.18);
+  }
+  .dept-title { color:#fff; font-weight:900; font-size:.98rem; letter-spacing:.03em; }
+  .dept-count { color:rgba(255,255,255,.65); font-size:.75rem; margin-left:auto; }
+  .dept-arrow { color:#fff; font-size:.75rem; transition:transform .3s; }
+  .dept-arrow.open { transform:rotate(180deg); }
+
+  .dept-body { overflow:hidden; max-height:0; transition:max-height .4s ease; background:#fff; }
+  .dept-body.open { max-height:1200px; }
+
+  .courses-grid {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
+    gap:1px; background:var(--border);
+  }
+
+  .course-card {
+    background:#fff; cursor:pointer;
+    transition:transform .2s, box-shadow .2s;
+    position:relative; overflow:hidden;
+  }
+  .course-card:hover {
+    transform:translateY(-3px);
+    box-shadow:0 8px 28px rgba(14,116,144,.18);
+    z-index:1;
+  }
+
+  .course-thumb { width:100%; aspect-ratio:16/9; overflow:hidden; position:relative; }
+  .course-thumb-img { width:100%; height:100%; object-fit:cover; transition:transform .3s; }
+  .course-card:hover .course-thumb-img { transform:scale(1.07); }
+  .course-thumb-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(10,61,82,.65) 0%, transparent 55%);
+    display:flex; align-items:flex-end; padding:10px;
+  }
+  .course-level { font-size:.6rem; font-weight:700; padding:3px 9px; border-radius:20px; letter-spacing:.06em; text-transform:uppercase; }
+  .level-basic { background:var(--accent2); color:#fff; }
+  .level-mid   { background:var(--accent);  color:#fff; }
+  .level-adv   { background:var(--primary-d); color:#fff; }
+
+  .course-info { padding:14px 16px; }
+  .course-title { font-size:.86rem; font-weight:700; line-height:1.45; margin-bottom:8px; }
+  .course-meta { display:flex; gap:10px; }
+  .course-meta-item { font-size:.68rem; color:var(--muted); display:flex; align-items:center; gap:3px; }
+
+  .progress-bar { height:3px; background:var(--border); margin-top:10px; border-radius:2px; }
+  .progress-fill { height:100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius:2px; transition:width .5s; }
+  .progress-done { background: linear-gradient(90deg, var(--accent2), #34d399); }
+
+  /* CONTACT */
+  .contact-bar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px;
+    background: linear-gradient(90deg, #0a3d52 0%, var(--primary) 100%);
+    border-radius: 12px; padding: 16px 28px;
+    margin-top: 36px;
+    box-shadow: 0 4px 16px rgba(14,116,144,.2);
+  }
+  .contact-bar-brand { font-weight: 900; color: #fff; font-size: .9rem; letter-spacing: .03em; }
+  .contact-bar-dept  { font-weight: 700; color: rgba(255,255,255,.85); font-size: .85rem; }
+  .contact-bar-item  { font-size: .83rem; color: rgba(255,255,255,.8); }
+  .contact-bar-item a { color: var(--primary-l); text-decoration: none; }
+  .contact-bar-item a:hover { text-decoration: underline; }
+  .contact-bar-divider { color: rgba(255,255,255,.3); font-size: .85rem; }
+
+  /* ══════════════════════════════
+     COURSE PAGE
+  ══════════════════════════════ */
+  .course-layout {
+    flex:1; display:grid;
+    grid-template-columns:1fr 340px;
+    min-height:calc(100vh - 62px);
+  }
+
+  .video-main { background:#071e26; display:flex; flex-direction:column; }
+
+  .video-container {
+    background:#000; aspect-ratio:16/9; width:100%;
+    position:relative; display:flex; align-items:center; justify-content:center;
+  }
+  .video-placeholder {
+    width:100%; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:#fff;
+    background:linear-gradient(135deg, #071e26 0%, #0a3d52 60%, #0e7490 100%);
+    position:relative; overflow:hidden;
+  }
+  .video-placeholder::before {
+    content:''; position:absolute; inset:0;
+    background:repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(6,182,212,.03) 30px, rgba(6,182,212,.03) 31px);
+  }
+  .play-circle {
+    width:76px; height:76px; border-radius:50%;
+    background:rgba(6,182,212,.85);
+    display:flex; align-items:center; justify-content:center;
+    font-size:30px; cursor:pointer;
+    transition:transform .2s, background .2s;
+    margin-bottom:18px; position:relative; z-index:1;
+    box-shadow:0 4px 24px rgba(6,182,212,.45);
+  }
+  .play-circle:hover { transform:scale(1.1); background:var(--accent); }
+
+  .video-title-overlay { font-size:1rem; font-weight:700; position:relative; z-index:1; margin-bottom:6px; }
+  .video-duration { font-family:'Space Mono',monospace; font-size:.72rem; color:rgba(255,255,255,.45); position:relative; z-index:1; }
+
+  .video-controls {
+    background:#0a2a36; padding:12px 22px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .ctrl-btn {
+    background:rgba(255,255,255,.08); border:none; color:#fff;
+    width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+    font-size:13px; cursor:pointer; border-radius:6px; transition:background .2s;
+  }
+  .ctrl-btn:hover { background:rgba(6,182,212,.3); }
+
+  .progress-track {
+    flex:1; height:4px; background:rgba(255,255,255,.12);
+    position:relative; cursor:pointer; border-radius:2px;
+  }
+  .progress-watched { height:100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius:2px; width:35%; }
+  .progress-dot {
+    width:12px; height:12px; background:var(--accent); border-radius:50%;
+    position:absolute; top:50%; right:0; transform:translate(50%,-50%);
+    box-shadow:0 0 6px rgba(6,182,212,.6);
+  }
+  .time-display { font-family:'Space Mono',monospace; font-size:.70rem; color:rgba(255,255,255,.45); }
+
+  .course-info-panel {
+    padding:26px 30px;
+    background:var(--paper); flex:1;
+  }
+  .course-page-title { font-size:1.35rem; font-weight:900; margin-bottom:8px; line-height:1.3; }
+  .course-page-meta { display:flex; gap:16px; align-items:center; margin-bottom:20px; flex-wrap:wrap; }
+  .meta-chip { display:flex; align-items:center; gap:5px; font-size:.76rem; color:var(--muted); }
+
+  .tabs { display:flex; border-bottom:2px solid var(--border); margin-bottom:22px; }
+  .tab-btn {
+    padding:9px 18px;
+    font-family:'Noto Sans TC',sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.04em;
+    background:none; border:none; border-bottom:2px solid transparent;
+    cursor:pointer; margin-bottom:-2px; color:var(--muted); transition:all .2s;
+  }
+  .tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
+
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+
+  .desc-text { font-size:.87rem; line-height:1.8; color:#445; margin-bottom:18px; }
+
+  .instructor-card {
+    display:flex; gap:14px; align-items:center;
+    padding:14px 16px; background:#fff; border-radius:10px;
+    border:1.5px solid var(--border);
+  }
+  .instructor-avatar {
+    width:48px; height:48px; border-radius:50%;
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.2rem; font-weight:900; color:#fff; flex-shrink:0;
+  }
+  .instructor-name  { font-weight:700; font-size:.88rem; margin-bottom:2px; }
+  .instructor-title { font-size:.73rem; color:var(--muted); }
+
+  .file-list { display:flex; flex-direction:column; gap:8px; }
+  .file-item {
+    display:flex; align-items:center; gap:12px;
+    padding:12px 14px; background:#fff; border-radius:10px;
+    border:1.5px solid var(--border); cursor:pointer; transition:border-color .2s;
+  }
+  .file-item:hover { border-color:var(--accent); }
+  .file-icon {
+    width:36px; height:36px; background:var(--sky); border-radius:8px;
+    display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;
+  }
+  .file-name { font-size:.83rem; font-weight:500; flex:1; }
+  .file-size { font-size:.7rem; color:var(--muted); font-family:'Space Mono',monospace; }
+  .dl-btn {
+    background:linear-gradient(90deg, var(--primary), var(--accent));
+    color:#fff; border:none; padding:6px 12px; border-radius:6px;
+    font-size:.72rem; cursor:pointer; font-family:'Noto Sans TC',sans-serif; transition:opacity .2s;
+  }
+  .dl-btn:hover { opacity:.85; }
+
+  /* SIDEBAR */
+  .course-sidebar {
+    background:#fff; border-left:1.5px solid var(--border);
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  .sidebar-section { border-bottom:1.5px solid var(--border); }
+  .sidebar-section-title {
+    padding:14px 18px; font-size:.7rem; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--primary);
+    background:var(--sky);
+  }
+
+  .progress-overview { padding:18px; }
+  .overall-progress { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .circle-progress { width:64px; height:64px; position:relative; flex-shrink:0; }
+  .circle-progress svg { transform:rotate(-90deg); }
+  .circle-bg   { fill:none; stroke:var(--border); stroke-width:5; }
+  .circle-fill { fill:none; stroke:var(--accent); stroke-width:5; stroke-linecap:round; stroke-dasharray:163; stroke-dashoffset:106; }
+  .circle-text {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono',monospace; font-size:.78rem; font-weight:700; color:var(--primary);
+  }
+  .progress-details { flex:1; }
+  .progress-detail-item { display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; font-size:.76rem; }
+  .progress-detail-item .label { color:var(--muted); }
+  .progress-detail-item .value { font-weight:700; color:var(--primary); }
+
+  .chapter-list { overflow-y:auto; flex:1; }
+  .chapter-item {
+    display:flex; align-items:center; gap:10px;
+    padding:12px 18px; cursor:pointer;
+    border-bottom:1px solid #f0f9fb;
+    transition:background .15s; position:relative;
+  }
+  .chapter-item:hover { background:var(--sky); }
+  .chapter-item.active { background:#e0f7fa; }
+  .chapter-item.active::before {
+    content:''; position:absolute; left:0; top:0; bottom:0;
+    width:3px; background:linear-gradient(180deg, var(--primary), var(--accent));
+  }
+  .chapter-num { font-family:'Space Mono',monospace; font-size:.63rem; color:var(--muted); width:20px; flex-shrink:0; }
+  .chapter-status {
+    width:22px; height:22px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:10px; flex-shrink:0;
+  }
+  .status-done    { background:var(--accent2); color:#fff; }
+  .status-current { background:var(--accent);  color:#fff; }
+  .status-pending { background:var(--border);  color:var(--muted); }
+  .chapter-info { flex:1; min-width:0; }
+  .chapter-name { font-size:.78rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chapter-dur  { font-size:.66rem; color:var(--muted); font-family:'Space Mono',monospace; }
+
+  /* MISC */
+  .back-btn {
+    display:flex; align-items:center; gap:7px;
+    background:none; border:none; color:var(--muted); font-size:.76rem;
+    cursor:pointer; padding:0; font-family:'Noto Sans TC',sans-serif; letter-spacing:.03em;
+    transition:color .2s; margin-bottom:14px;
+  }
+  .back-btn:hover { color:var(--primary); }
+
+
+  /* ══ COURSE TABS ══ */
+  .course-tabs {
+    display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .course-tab {
+    padding: 8px 22px; border-radius: 24px;
+    border: 2px solid var(--border);
+    background: #fff; color: var(--muted);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: .82rem; font-weight: 700; cursor: pointer;
+    transition: all .2s; letter-spacing: .04em;
+  }
+  .course-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .course-tab.active {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-color: transparent; color: #fff;
+  }
+
+  /* ══ FILTER GRID ══ */
+  .courses-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .filter-course-card {
+    background: #fff; border-radius: 14px;
+    border: 1.5px solid var(--border);
+    overflow: hidden; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 2px 8px rgba(14,116,144,.06);
+  }
+  .filter-course-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(14,116,144,.18);
+  }
+  .filter-course-card.hidden { display: none; }
+
+  .fcard-thumb { width: 100%; aspect-ratio: 16/9; overflow: hidden; position: relative; }
+  .fcard-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .filter-course-card:hover .fcard-thumb img { transform: scale(1.06); }
+  .fcard-thumb-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,61,82,.6) 0%, transparent 55%);
+    display: flex; align-items: flex-end; padding: 10px; gap: 6px;
+  }
+
+  .fcard-body { padding: 11px 13px; }
+  .fcard-title { font-size: .82rem; font-weight: 700; line-height: 1.4; margin-bottom: 8px; color: var(--ink); }
+  .fcard-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+  .fcard-tag {
+    font-size: .62rem; font-weight: 700; padding: 2px 8px;
+    border-radius: 20px; letter-spacing: .04em;
+  }
+  .tag-owner  { background: var(--sky);  color: var(--primary-d); border: 1px solid var(--border); }
+  .tag-target { background: var(--sky2); color: #065f46;           border: 1px solid #a7f3d0; }
+  .tag-level-basic { background: var(--accent2); color: #fff; }
+  .tag-level-mid   { background: var(--accent);  color: #fff; }
+  .tag-level-adv   { background: var(--primary-d); color: #fff; }
+
+  .fcard-meta { display: flex; gap: 8px; flex-wrap:wrap; margin-bottom: 8px; }
+  .fcard-meta span { font-size: .68rem; color: var(--muted); }
+  .fcard-progress { height: 4px; background: var(--border); border-radius: 2px; }
+  .fcard-progress-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width .5s; }
+  .fcard-progress-fill.done { background: linear-gradient(90deg, var(--accent2), #34d399); }
+
+  /* ══ NEWS COMPACT ══ */
+  .news-grid { grid-template-columns: repeat(3,1fr); }
+  @media(max-width:900px){ .news-grid { grid-template-columns: 1fr; } .courses-filter-grid { grid-template-columns: 1fr; } }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(14px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .anim { animation:fadeUp .4s ease forwards; }
+  .anim-d1 { animation-delay:.04s; opacity:0; }
+  .anim-d2 { animation-delay:.10s; opacity:0; }
+  .anim-d3 { animation-delay:.17s; opacity:0; }
+  .anim-d4 { animation-delay:.23s; opacity:0; }
+  .anim-d5 { animation-delay:.30s; opacity:0; }
+
+  @media(max-width:900px){
+    #login-page { grid-template-columns:1fr; }
+    .login-left { display:none; }
+    .home-content { padding:20px; }
+    .news-grid { grid-template-columns:1fr; }
+    .welcome-banner { flex-direction:column; gap:20px; }
+    .course-layout { grid-template-columns:1fr; }
+    .course-sidebar { max-height:380px; }
+    .contact-section { flex-direction:column; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div id="login-page" class="page" style="display:grid;">
+  <div class="login-left">
+    <div class="brand-logo">
+      <div class="brand-icon">🏗️</div>
+      <div>
+        <div class="brand-name">永隆工程股份有限公司</div>
+        <div class="brand-sub">員工學習平台 · YungLong Engineering</div>
+      </div>
+    </div>
+    <div class="login-hero">
+      <h1>學習<span>賦能</span><br>共同成長</h1>
+      <p>集結全公司課程資源，協助每位永隆同仁持續精進、提升專業競爭力。</p>
+    </div>
+    <div class="login-stats">
+      <div class="stat-item">
+        <div class="stat-num">48</div>
+        <div class="stat-label">課程總數</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">320</div>
+        <div class="stat-label">學員人數</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">91%</div>
+        <div class="stat-label">完課率</div>
+      </div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-form-box">
+      <h2>員工登入</h2>
+      <p>使用您的員工編號及密碼登入學習平台</p>
+      <div class="form-group">
+        <label>員工編號</label>
+        <input type="text" id="login-id" placeholder="例：Y0101" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>密碼</label>
+        <input type="password" id="login-pw" placeholder="請輸入密碼" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div id="login-error" style="color:#e11d48;font-size:.8rem;margin-bottom:8px;display:none;">❌ 帳號或密碼錯誤，請重新輸入</div>
+      <button class="login-btn" onclick="doLogin()">登入學習平台</button>
+      <div class="login-footer">帳號問題請聯繫人資部 ｜ hr@yunglong.com.tw</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home-page" class="page">
+  <nav class="top-nav">
+    <div class="nav-brand" onclick="showPage('home')">
+      <div class="nav-icon">🏗️</div>
+      <span>永隆工程 學習平台</span>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link active" onclick="showPage('home')">首頁</div>
+      <div class="nav-link" onclick="showPage('home')">我的課程</div>
+    </div>
+    <div class="user-badge">
+      <div class="user-avatar" id="nav-avatar"><i class="user-avatar-text" id="avatar-char">王</i></div>
+      <div>
+        <div class="user-name" id="nav-name">王小明</div>
+        <div class="user-dept" id="nav-dept">管理部</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">登出</button>
+  </nav>
+
+  <div class="home-content">
+    <!-- WELCOME -->
+    <div class="welcome-banner anim anim-d1">
+      <div class="welcome-text">
+        <h2>嗨，<span id="welcome-name">王小明</span>，歡迎回來 👋</h2>
+        <p id="welcome-dept-msg">管理部 ｜ 今天也繼續學習，一起讓永隆更強！</p>
+      </div>
+      <div class="welcome-stats">
+        <div class="w-stat">
+          <span class="w-stat-num" id="stat-inprog">0</span>
+          <div class="w-stat-label">進行中</div>
+        </div>
+        <div class="w-stat">
+          <span class="w-stat-num" id="stat-done">0</span>
+          <div class="w-stat-label">已完成</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWS -->
+    <div class="anim anim-d2">
+      <div class="section-header">
+        <div class="section-title">最新消息</div>
+        <div class="section-tag">NEWS</div>
+      </div>
+      <div class="news-grid" id="news-grid">
+        <!-- 由 JS 動態產生 -->
+      </div>
+    </div>
+
+    <!-- COURSES WITH TABS -->
+    <div class="anim anim-d3" style="margin-top:36px;">
+      <div class="section-header">
+        <div class="section-title">課程總覽</div>
+        <div class="section-tag">COURSES</div>
+      </div>
+
+      <!-- Tab 篩選列 -->
+      <div class="course-tabs" id="course-tabs">
+        <button class="course-tab active" onclick="filterCourses('all', this)">全部課程</button>
+        <button class="course-tab" onclick="filterCourses('管理部', this)">管理部</button>
+        <button class="course-tab" onclick="filterCourses('人資部', this)">人資部</button>
+        <button class="course-tab" onclick="filterCourses('財務部', this)">財務部</button>
+      </div>
+
+      <!-- 課程卡片區 -->
+      <div class="courses-filter-grid" id="courses-filter-grid">
+        <!-- 由 JS 動態產生 -->
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-bar anim anim-d5">
+      <span class="contact-bar-brand">🏗️ 永隆工程總管理處</span>
+      <span class="contact-bar-divider">|</span>
+      <span class="contact-bar-dept">人力資源部</span>
+      <span class="contact-bar-divider">|</span>
+      <span class="contact-bar-item">📞 分機 #326</span>
+      <span class="contact-bar-divider">|</span>
+      <span class="contact-bar-item">✉️ <a href="mailto:hr@yunglong.com.tw">hr@yunglong.com.tw</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ COURSE PAGE ══════════════ -->
+<div id="course-page" class="page">
+  <nav class="top-nav">
+    <div class="nav-brand" onclick="showPage('home')">
+      <div class="nav-icon">🏗️</div>
+      <span>永隆工程 學習平台</span>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link" onclick="showPage('home')">首頁</div>
+      <div class="nav-link active">我的課程</div>
+    </div>
+    <div class="user-badge">
+      <div class="user-avatar"><i class="user-avatar-text" id="course-avatar-char">王</i></div>
+      <div>
+        <div class="user-name" id="course-nav-name">王小明</div>
+        <div class="user-dept" id="course-nav-dept">管理部</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">登出</button>
+  </nav>
+
+  <div class="course-layout">
+    <!-- 左側：影片播放與資訊 -->
+    <div class="video-main">
+      <div class="video-container" id="video-container">
+        <!-- YouTube 播放器 -->
+        <div id="yt-player-wrap" style="display:none;width:100%;height:100%;position:absolute;inset:0;z-index:2;background:#000;">
+          <iframe id="yt-iframe" width="100%" height="100%" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen style="display:block;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <!-- 假播放器（無 YouTube 連結時） -->
+        <div class="video-placeholder" id="fake-player">
+          <div class="play-circle" onclick="togglePlay()" id="play-circle-btn">▶</div>
+          <div class="video-title-overlay" id="target-video-title">課程章節載入中...</div>
+          <div class="video-duration" id="target-video-duration">總長度：-- 分鐘</div>
+        </div>
+      </div>
+      <!-- 控制列：YouTube 時只顯示標題；假播放器時顯示進度條 -->
+      <div class="video-controls" id="video-controls-bar">
+        <div id="yt-controls" style="display:none;flex:1;display:none;align-items:center;gap:12px;">
+          <span id="yt-chap-label" style="color:rgba(255,255,255,.75);font-size:.82rem;flex:1;"></span>
+          <button class="ctrl-btn" onclick="markChapterDoneManual()" title="標記本章節已完成" style="font-size:.7rem;padding:4px 10px;width:auto;">✓ 完成本章</button>
+        </div>
+        <div id="fake-controls" style="display:flex;align-items:center;gap:14px;flex:1;">
+          <button class="ctrl-btn" onclick="togglePlay()" id="play-pause-btn">▶</button>
+          <button class="ctrl-btn" title="快轉測試" onclick="skipToEnd()" style="font-size:10px;opacity:.5;">⏭</button>
+          <div class="progress-track" id="progress-track-outer">
+            <div class="progress-watched" id="progress-track-fill" style="width:0%">
+              <div class="progress-dot"></div>
+            </div>
+          </div>
+          <div class="time-display"><span id="time-current">00:00</span> / <span id="time-total">00:00</span></div>
+        </div>
+      </div>
+
+      <div class="course-info-panel">
+        <button class="back-btn" onclick="showPage('home')">← 返回課程列表</button>
+        <h1 class="course-page-title" id="target-course-title">課程標題</h1>
+        <div class="course-page-meta">
+          <span class="meta-chip" id="target-course-dept">📁 分類：--</span>
+          <span class="meta-chip" id="target-course-level">🏷️ 難易度：--</span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(this, 'tab-desc')">課程介紹</button>
+          <button class="tab-btn" onclick="switchTab(this, 'tab-files')">教材下載</button>
+        </div>
+
+        <!-- 頁籤一：介紹 -->
+        <div id="tab-desc" class="tab-content active">
+          <p class="desc-text">歡迎來到本課程。本內容為永隆工程內部標準化 Competency 與知識傳承（Minimum Viable Knowledge Transfer）的一部分，旨在協助同仁快速掌握核心 know-how 與實務操作指南。</p>
+          <div class="instructor-card">
+            <div class="instructor-avatar">👨‍🏫</div>
+            <div>
+              <div class="instructor-name" id="target-instructor">內部講師</div>
+              <div class="instructor-title">專業經理人 / 廠區資深主管</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 頁籤二：教材 -->
+        <div id="tab-files" class="tab-content">
+          <div class="file-list">
+            <div class="file-item">
+              <div class="file-icon">📄</div>
+              <div class="file-name">01_課程講義與實務操作SOP.pdf</div>
+              <div class="file-size">4.2 MB</div>
+              <button class="dl-btn" onclick="alert('開始下載講義...')">下載</button>
+            </div>
+            <div class="file-item">
+              <div class="file-icon">📊</div>
+              <div class="file-name">02_驗收測試參考表單模板.xlsx</div>
+              <div class="file-size">1.8 MB</div>
+              <button class="dl-btn" onclick="alert('開始下載表單...')">下載</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 右側：章節清單與進度 -->
+    <div class="course-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">整體學習進度</div>
+        <div class="progress-overview">
+          <div class="overall-progress">
+            <div class="circle-progress">
+              <svg width="64" height="64" viewBox="0 0 64 64">
+                <circle class="circle-bg" cx="32" cy="32" r="26"></circle>
+                <circle class="circle-fill" cx="32" cy="32" r="26" id="sidebar-circle-fill"></circle>
+              </svg>
+              <div class="circle-text" id="sidebar-progress-percent">35%</div>
+            </div>
+            <div class="progress-details">
+              <div class="progress-detail-item">
+                <span class="label">已看章節</span>
+                <span class="value" id="sidebar-chapters-count">2 / 5</span>
+              </div>
+              <div class="progress-detail-item">
+                <span class="label">獲得時數</span>
+                <span class="value">0.5 小時</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section" style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+        <div class="sidebar-section-title">課程章節</div>
+        <div class="chapter-list" id="chapter-list-dynamic"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 完課提示 -->
+<div id="complete-overlay" style="display:none;position:fixed;inset:0;background:rgba(10,61,82,.82);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:18px;">
+  <div style="background:#fff;border-radius:20px;padding:40px 48px;text-align:center;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.3);">
+    <div style="font-size:3rem;margin-bottom:12px;">🎉</div>
+    <h2 style="font-size:1.4rem;font-weight:900;color:#0e7490;margin-bottom:8px;">恭喜完成課程！</h2>
+    <p style="color:#607d8b;font-size:.88rem;margin-bottom:24px;">您的學習進度已自動儲存，返回首頁可查看完課記錄。</p>
+    <button onclick="document.getElementById('complete-overlay').style.display='none';showPage('home');" style="background:linear-gradient(90deg,#0e7490,#06b6d4);color:#fff;border:none;border-radius:8px;padding:12px 28px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;">返回首頁</button>
+  </div>
+</div>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+  // ══ 員工帳號（密碼 SHA-256）══
+  const USERS = [{"n": "曾悅莉", "a": "L0101", "h": "f92b422137a7ebca69905a5d7832de04f9c30ed5904a1cdcc2e5b45e69ec3cd8", "d": "董事長室"}, {"n": "徐芷蓁", "a": "L0102", "h": "4045eede737b922bb13068faa3a31c2d23351215bc481472cfe138cddd7c8d9b", "d": "人力資源組"}, {"n": "周平惠", "a": "L2501", "h": "6da1307e08e07ea48fe30c7ce270bd6f7709ff27843c8bb55b4b74d08e050582", "d": "高雄辦事處"}, {"n": "汪玫憶", "a": "L2502", "h": "9bc540ce677a7b07991877f9722144993c8da362b1d725eab5c8cfe04d9a1294", "d": "內業組"}, {"n": "許義德", "a": "L2503", "h": "8fcc4d4ed3b6e662ee4aa8f05721100e539694fc239fbc0b6ca493a62fa2b909", "d": "南區業務組"}, {"n": "楊仟珮", "a": "L2504", "h": "29a9cbb8d42d7f5c9864fc1a97d080396f910d114ba6e2ee5c0388d340fd4bb2", "d": "南區業務組"}, {"n": "王嘉凡", "a": "L2705", "h": "6641733ff707c5fab13f9f8f14921914dec1ab376152c5dc39dd07673b004fad", "d": "機械管線組"}, {"n": "黃春蘭", "a": "L3101", "h": "3fbfc204cf771670d0e384e0c2a933e1f98f692fcc2d611bd6c1dc547e27b0a4", "d": "苗-管理組"}, {"n": "何婉綾", "a": "L3401", "h": "2d1af775e2f8f1aa61055c44c3853193c6aa1dc458fa659b1dff8b7c38f5b990", "d": "苗-表務組"}, {"n": "劉佩榕", "a": "L3402", "h": "99714c8f85d1acbfad1c9a70a80e2fa61f17e8e492c9cd01c47b2f8d8350a623", "d": "苗-表務組"}, {"n": "賴成芳", "a": "L3601", "h": "4994330d6f17fb8afff9c9f0ffc6389550ea979a01fdd97dc1f5284973d60591", "d": "探勘業務與設計組"}, {"n": "盧鳳齡", "a": "W0101", "h": "c977d6a622f3888d4e5e845c7636a62b1871643a4b91064996181282220d1d86", "d": "董事長室"}, {"n": "黃明珠", "a": "W0102", "h": "35d94eec0abeb6c0702ffd9ec552248e99d0ef314cca5c153689e9e66eab81ad", "d": "管理組"}, {"n": "劉俐吟", "a": "W0103", "h": "c0e2f86db5bcd4901e41142b371a4fc10935d928e2f28637eb4471a56a976b0c", "d": "管理組"}, {"n": "曾悅莉", "a": "W0104", "h": "f92b422137a7ebca69905a5d7832de04f9c30ed5904a1cdcc2e5b45e69ec3cd8", "d": "董事長室"}, {"n": "林筱雅", "a": "W0201", "h": "3211d8f929719415075676b71307a6c95c0eeadaee4929293b0e80d937135e9f", "d": "財務組"}, {"n": "黃于瑄", "a": "W0301", "h": "c428db5325d08e2f97ad233d00f6bcfe1b6d9e05e033ff20fe038901e2ce2ffe", "d": "人力資源組"}, {"n": "陳昱菱", "a": "W0302", "h": "44d259f63d39b6532288630211a225306223981f8503833ae03e40638bfbe724", "d": "人力資源組"}, {"n": "吳進文", "a": "W1001", "h": "5eb2f7335842db089cd96ad35e965cb225efaf2b1cbaf5b80452cede33278fa6", "d": "業務組"}, {"n": "鄭紹瑜", "a": "W2001", "h": "4bfb8efaa1303b7aa1aebd7fda702c9143d2f369a9becaf6186270fa36f49ef0", "d": "儀電組"}, {"n": "陳暐翔", "a": "W2401", "h": "1e8c45bbf32085ea6ea047e3fa1cd6a2c0c89c97e887702e2fad4b66581e658d", "d": "儀電組"}, {"n": "林哲毅", "a": "W2402", "h": "9d209338b6714c477c812bfb76fa7a42edf100ef9f30bcea02490cf9a8262bf0", "d": "儀電組"}, {"n": "江英傑", "a": "W2403", "h": "54a545ff6ceaf9310f920c9b4643e846614305769e85a5a642214e5ceabbf8c6", "d": "儀電組"}, {"n": "黃靖諺", "a": "W2404", "h": "8b162f37a0bae3d29141d55e25a1e6f1e28af9ee6074b6d2afc89b9973b9fac4", "d": "儀電組"}, {"n": "傅培恆", "a": "W2701", "h": "2c6cd5c1ccf9981e4da14e6997d7cdaa54037a05c12fa4dad66d599d671be5ea", "d": "專案工程部"}, {"n": "宋姿慧", "a": "W2702", "h": "ed9946ea78e22f41c01067d21ae360958607a25204cd8a6dcb03bfd961fa4bdd", "d": "採購組"}, {"n": "張宗賢", "a": "W2705", "h": "66abd6d49f646638ebc477769875d09f74e39d910340d4220d12e18162736fab", "d": "苗-頭湖專案"}, {"n": "賴士琦", "a": "W2706", "h": "0364d01df2872f1b97762636fc9b148e854b99c62e13a6b4058456b981d7976b", "d": "苗-頭湖專案"}, {"n": "丘龍岳", "a": "W3101", "h": "6c2348b3d544429aa02813adb49b101d6cba7290701ddfffc8e055a24dc97a55", "d": "苗-管理組"}, {"n": "謝宗諺", "a": "W3103", "h": "b874fddecb33d776cc17102980045620f6037958ab5323d693dee25c4bf09958", "d": "苗-管理組"}, {"n": "高仁祥", "a": "W3104", "h": "003763bc0f6eb52c826c7210f2847e78b9be16b10b8a2ea3c47ce9e7b1e94926", "d": "苗-管理組"}, {"n": "張弘業", "a": "W3106", "h": "3838a6eeb73d4b9c751ee3daadf93acc2a7ebaef267af9c7d91e05136be186f2", "d": "苗-管理組"}, {"n": "謝正師", "a": "W3201", "h": "fb733aaa1c9e6298e3fe0f161d31d912bead740186baa4f84be47d360c9ebab7", "d": "苗-技服組"}, {"n": "游銘頎", "a": "W3202", "h": "3c8e341037f76093965f5e789e4f362b7c2e498248ffc33ea0a40aa49094a295", "d": "苗-技服組"}, {"n": "羅杕", "a": "W3203", "h": "cfea2d2014322c3999ea2312c991c7e09901d073544175af60bfb27d2eb5302c", "d": "苗-技服組"}, {"n": "胡諭儒", "a": "W3204", "h": "61d906492110106e68c095d8c4fe68a8bc3345958f62a5ab2b8bbd4f9f2849bc", "d": "苗-儀電組"}, {"n": "彭絃如", "a": "W3205", "h": "2280b96e3a7dee63b04e64ad09010e40c537d3c085ea9fa3b1fc707819ce16d9", "d": "苗-技服組"}, {"n": "賴詩湧", "a": "W3301", "h": "2635f9fcf059210539ebb467528431aa6ded0c9a0df6ce87ac243f462751fba3", "d": "苗-儀電組"}, {"n": "陳柏翰", "a": "W3401", "h": "06df4429614c6ea8d871b99f183bf2d33fa2f8225f5bf63ffcb00ef831629070", "d": "苗-表務組"}, {"n": "陳文政", "a": "W3501", "h": "4b738d7e6c9b6538845aa16006de4b49166e0a4cdb23a58e60dffc1285985b9e", "d": "苗-製造組"}, {"n": "林昱興", "a": "W3502", "h": "17b01ed0cfc644f2388a5e04c5a2e4065362f2b8cd6013b41055263d48a034fb", "d": "苗-製造組"}, {"n": "彭信泉", "a": "W3503", "h": "db66ccb2c6fcf9ad76d15f5bcb853c0a1eeca712e3cd9cf2bc8606273fe90237", "d": "苗-製造組"}, {"n": "楊順銧", "a": "W3504", "h": "fb8240f634eed1e23e3d36948a6f0637098ec4ce8fdd95f347c7220833b65708", "d": "苗-製造組"}, {"n": "許雅琦", "a": "W3601", "h": "f53ee5be88abd6950993a9a9909f16220694029e34c512caad269e7468b0d9d0", "d": "苗-頭湖專案"}, {"n": "蔡文智", "a": "W4001", "h": "5e679fb69e0966847b2ff44c01796cd4a567c58edc90a6a8409e4af69f62f05f", "d": "設計組"}, {"n": "江崇銘", "a": "W4002", "h": "17b01ed0cfc644f2388a5e04c5a2e4065362f2b8cd6013b41055263d48a034fb", "d": "設計組"}, {"n": "徐宛玲", "a": "W5001", "h": "d5f031bd61708c19f5f7806d3160ee8b82a9b74e48109b867bbc8b44ce70bfff", "d": "行政組"}, {"n": "劉信甫", "a": "W6001", "h": "94d0e0c87d2c874957e29f396ae63d978139eb56a706117ccff0d27c501e4a5a", "d": "資訊室"}, {"n": "傅弘民", "a": "Y0101", "h": "86dc2dd85ee318bad6a3bf9f45aa3c91d9c1a765863c55c2d746b515549d49ad", "d": "董事長室"}, {"n": "傅弘毅", "a": "Y0102", "h": "42d2e48980053a073e125a4dcbfb56ea2df80bec74485e4c7c4bfec1b6d5e86f", "d": "副董事長總經理"}, {"n": "盧鳳齡", "a": "Y0103", "h": "c977d6a622f3888d4e5e845c7636a62b1871643a4b91064996181282220d1d86", "d": "董事長室"}, {"n": "許家彰", "a": "Y0104", "h": "c819e495c754dba1de9b8b3b34a90f03e886af7f635223cf4e8d9578a667b2a0", "d": "市場開發"}, {"n": "陳偉民", "a": "Y0105", "h": "13f67b01009204b9edb3422fe10d2df6673c4015131af28f408ebbeaeab4ea65", "d": "產品技術中心"}, {"n": "郭財明", "a": "Y0106", "h": "57c7c5989486c85b888068d34db35084ed6fb3631b044d48a95574f54b6f6616", "d": "產品技術中心"}, {"n": "楊玉英", "a": "Y0107", "h": "8a306abcde03c52c6d311ad1f818703b7bea7e81c66b176d172e6ff1cef8c7b9", "d": "管理部"}, {"n": "呂怡玟", "a": "Y0108", "h": "dd9de5f5a0e56873e17d240a5b767d77707b991e8efe35339dad6f8f140942fe", "d": "採購組"}, {"n": "陳瀅如", "a": "Y0109", "h": "82c49fd6906923640add2286d9cc9aeab12294ae2780201ed77b5d2572b496f3", "d": "管理組"}, {"n": "王瑞娟", "a": "Y0110", "h": "2041d6cf020388da8226162ec0243511af2daab2593c2be32a72059c278eb7b3", "d": "管理組"}, {"n": "林煒程", "a": "Y0111", "h": "d45ae2288d45fc1becfd1da6344d81afcd22c9785f0ba922d2998c7f6c466fdc", "d": "總管理處"}, {"n": "傅柔安", "a": "Y0112", "h": "31f3e53e2c855bfb54ddd59c90408564fcb89bc8261898c4798fa182028000ed", "d": "總管理處"}, {"n": "陳昱菱", "a": "Y0113", "h": "44d259f63d39b6532288630211a225306223981f8503833ae03e40638bfbe724", "d": "人力資源組"}, {"n": "曾悅莉", "a": "Y0201", "h": "f92b422137a7ebca69905a5d7832de04f9c30ed5904a1cdcc2e5b45e69ec3cd8", "d": "總管理處"}, {"n": "童淑華", "a": "Y0202", "h": "99cace4b37de91996f49e8c3cdb4e1b153c777bf3365b4efc4da225c5cc5809c", "d": "財務部"}, {"n": "劉俐君", "a": "Y0203", "h": "bdd5603885b5e3a8ba3b00aaada749253805ec9edebbbf030c8dc0d74e9f0a09", "d": "財務部"}, {"n": "黃麗美", "a": "Y0204", "h": "b1152d0bf28402f3d831352eebfaf7e548119ad64fa5d68235aae560e7747507", "d": "財務組"}, {"n": "陳維翎", "a": "Y0205", "h": "65f5997c86e1dc8d5d0a00a2b038becf3cb5357ad9c6394e07c99abc805ee08f", "d": "財務組"}, {"n": "鍾慧蓁", "a": "Y0206", "h": "c4a85d80886b4ea858bab5d0f8a793895f7e23d116c7ef17e43ebc340255aedc", "d": "管理組"}, {"n": "傅科傑", "a": "Y0301", "h": "fe1ad49c85cb284430b557f71a1fcf0aa142041122edeabb14db7a1055acbd55", "d": "管理部"}, {"n": "黃于瑄", "a": "Y0303", "h": "c428db5325d08e2f97ad233d00f6bcfe1b6d9e05e033ff20fe038901e2ce2ffe", "d": "人力資源組"}, {"n": "陳木村", "a": "Y1001", "h": "fcc02b56c1b07ad45adea96fae6f37581c654c84f70ef011c7390736a20749b5", "d": "第一事業處"}, {"n": "吳玉雯", "a": "Y1002", "h": "0dc15c74cadfde0d5aa333dc7f11c44190d0454372985f6802bfe7f5c9e9965d", "d": "內業組"}, {"n": "虞振峯", "a": "Y1003", "h": "0365e1a4027d1b9ba4f52d470388aeed38e1643df9a04a7a672afd439dcd6214", "d": "產品技術中心"}, {"n": "黃君婷", "a": "Y1004", "h": "51331be9861dadc4e1d07fd4507d906a691228c5cb3720fa6138acea813b72fe", "d": "內業組"}, {"n": "張雅惠", "a": "Y1005", "h": "325525a34efa887fe8ad6e502e881d987e2d6e2dbc2865ac76d82916888038d7", "d": "內業組"}, {"n": "黃馨儀", "a": "Y1006", "h": "d8fdd99cf810485a90a25ded1cafcf3e644f1689d28977fd17bdf8da080e33bd", "d": "內業組"}, {"n": "宋和澔", "a": "Y1007", "h": "d15a9d26e65a8441334ac570152c7117c47a1e04473aee03b44d1df9970acab0", "d": "業務組"}, {"n": "蔡信哲", "a": "Y1008", "h": "b0aa6df1f50ec923ba4e5a3875af2b0b713c9904c837255a66f26dad139cd901", "d": "業務組"}, {"n": "宋銘遠", "a": "Y3506", "h": "8d3f740f5134555236bc9fc7743cdf48805b2100c114ca8851541a70528ecd98", "d": "苗-製造組"}, {"n": "徐志行", "a": "Y3507", "h": "0a34ab50dc10c152481630c4f388a81d71364db74761cbb252f889cee7a7181e", "d": "苗-製造組"}, {"n": "張昭舜", "a": "Y3508", "h": "af6e5ea794ca40ca73c761c55dc34aec7dd60088a131d839ff66501ee61499a9", "d": "苗-製造組"}, {"n": "梁明諺", "a": "Y3510", "h": "91ad355098015e0a6fecaeb26ded2b066b205f2ebb21e96d1f4a777a65cec0e9", "d": "苗-製造組"}, {"n": "賴一瑋", "a": "Y3511", "h": "1258385f103055dbaa4f0b0728c1520bcfa3dfd6904822bbb8d5e1123c932bf7", "d": "苗-製造組"}, {"n": "鍾丞喨", "a": "Y3601", "h": "bf7e07602e1201f61b473cd2b1a618694f9cf3e3e362a0f9aa89cdc1c6f394e5", "d": "機械管線組"}, {"n": "羅琬儀", "a": "Y3603", "h": "4136db070d856a5c0f83e20cc388838746b2d2018b90a80e2aaad7de802164cd", "d": "苗-頭湖專案"}, {"n": "陳建華", "a": "Y3604", "h": "3fe125fb6add8500f0b79312301298e5fb2ed1ce0a977205e642f9348223f8b8", "d": "機械管線組"}, {"n": "章偉益", "a": "Y3605", "h": "a015bb9671fc7ca0c3e1cd7d18d918a1909661756ff51afb8742477c7eb2ffbc", "d": "機械管線組"}, {"n": "涂洪恭", "a": "Y3607", "h": "b7717c5898815fc0e048128c4655396a297e2f757f6dba390b2c055406b5145d", "d": "機械管線組"}, {"n": "呂漢祥", "a": "Y3901", "h": "93432fe909686814dec3c8594761b4aa75981cf3586192ac8ba6b5f20ed46741", "d": "實驗室"}, {"n": "陳韋逸", "a": "Y3902", "h": "d57d6e3dfa5aa49982159c121ed4c485e16deb8ff73cea337a3b84322dc11886", "d": "實驗室"}, {"n": "曾喜明", "a": "Y3903", "h": "5243c101aefe5647cda29cde0813b1832c426fe2b2545c506cbfdedab0413d45", "d": "實驗室"}, {"n": "李佳桂", "a": "Y3904", "h": "795e3c791ceecb024916092d2f8d40f731de5b11d8dd675a3f1e7a9911c43a1d", "d": "實驗室"}, {"n": "湯雅茱", "a": "Y3905", "h": "f85a54600a0d66bb8c2125df92b4214ec74a2f786b26c87d349619628e04570b", "d": "實驗室"}, {"n": "王政麒", "a": "Y4001", "h": "40e3a3a241b4f12820f1de346c1fc967da7d88c164355a89304fa309d02bfc4a", "d": "總工程師室"}, {"n": "羅炳華", "a": "Y4002", "h": "123229290c637b15f2715a8949da90755d6aba32b585213d29c4d825abc3a2eb", "d": "專案部"}, {"n": "洪萬億", "a": "Y4003", "h": "fda1592b0527cd173a4c5725b0aafe7d68860f330a216b27fef71091de2872cd", "d": "設計部"}, {"n": "邱榆安", "a": "Y4004", "h": "9598b26582bd391f5f76436a2e72aec5cccad7695e2e1d54873650e36fc1c93f", "d": "探勘業務與設計組"}, {"n": "謝孝堂", "a": "Y4005", "h": "6af87dc9f74612c06b57bb1529de472ff2c43a80a310959595b068501a8d0051", "d": "設計-專案組"}, {"n": "游心", "a": "Y4006", "h": "7e7fa5a62befb6f13900b27f139e4629f7ba3589e3efc0fb78d463078f959e6f", "d": "設計-專案組"}, {"n": "王天駿", "a": "Y4007", "h": "f1474b88efa0c28a0ec9249bfb8f30b23087957011e4d95445972821e4ea3b7d", "d": "設計組"}, {"n": "劉恆嘉", "a": "Y4008", "h": "9186bce889d5f59d58bacf243a6e89dd792bc7d23cd894563c83b86d736655c2", "d": "設計組"}, {"n": "郭鴻信", "a": "Y5001", "h": "0a25dc979b9579bdce819b7a9b2a9197bbf0bf2fbaaf50644aa7ae2b7306bfb6", "d": "專案工程部"}, {"n": "吳信宏", "a": "Y5002", "h": "bbe63385309e79682c5b0cc143dd6ed1591796496d8a15c57b6487584d85c76a", "d": "永安專案-苑裡工務所"}, {"n": "余傳先", "a": "Y5003", "h": "0b51f6c34fe6050b0f0e39747642942d0a0d9509161c2dde703bd7c737a5a8ef", "d": "永安專案-行政組"}, {"n": "劉淑貞", "a": "Y5004", "h": "e86bdda0d958d01ccd96a7f1e21b5299c3616bdcc4b97f95a26d27e4ae75d4f8", "d": "財務組"}, {"n": "江添全", "a": "Y5006", "h": "beb3336cb70ad3521e47a93d705a28376e95c6ec4fc165377053babe7652c132", "d": "永安專案-苑裡工務所"}, {"n": "洪瑀喬", "a": "Y5007", "h": "2ada52d467ea60a4886f419e4f8f57b2f6426a31b917a7766175f964671c2334", "d": "永安專案-苑裡工務所"}, {"n": "魏郁心", "a": "Y5011", "h": "f915f02a2d9e16f24515c37425798976b4ffafe60c30fe8cb4701d25104b3080", "d": "永安專案-行政組"}, {"n": "鐘尹辰", "a": "Y5012", "h": "ad2e2e411652fcc072845e4ee3aa29620aa389c343bf4c24787273af08131dee", "d": "永安專案-苑裡工務所"}, {"n": "鄒海峰", "a": "Y6001", "h": "14a434199f8b00e1f82600c559933669356c39e7944447d1e409119ddf2c56ca", "d": "微電腦表部"}, {"n": "陳漢威", "a": "Y6002", "h": "fd9932c392cf6da5f56afc03d1e04430ad44676e81fd52401e7344d7191ac618", "d": "微電腦表組"}, {"n": "王景行", "a": "Y6003", "h": "56abf07b536a24e03d2c8f93b6ca9cfa5ab6b813c2ba705ac3ed1427d8356a54", "d": "微電腦表組"}, {"n": "許躍騰", "a": "Y6006", "h": "9a16cbc2c7182396d3305d75ca59438078d3314bf4b5ed9a20beb407f18e8e50", "d": "資訊室"}, {"n": "約翰", "a": "Y7001", "h": "14f05c51310eb5a34cd3fda67f9886ceb62bfc7cb2a510eaa7ccf35a2bd71a88", "d": "苗-製造組"}, {"n": "亞力克斯", "a": "Y7002", "h": "e1d3f06c1e24523e688f57ff36da2d155d4d82e0d92490ac722c758c12b0812e", "d": "苗-儀電組"}, {"n": "傑森", "a": "Y7003", "h": "1f46e9be93ed460ff67df3d16523a2ef75e9e2a2026ece276f71d12c3bb55ee6", "d": "苗-表務組"}, {"n": "麥可", "a": "Y7005", "h": "97fb1968c8b2b722f2c2456dbc8e03dbb502ffa9f71bc22ea7a6a7e24f04a12f", "d": "苗-製造組"}, {"n": "蒙納多", "a": "Y7007", "h": "99c086e1f1aafb3f03befc6ba2f117062b4ff47b0abcd229656719b6e8a14a57", "d": "苗-製造組"}, {"n": "阿杰", "a": "Y7008", "h": "7b67105a3f249c3b9132b802d17d173a4a245a70a08577cffc29b4891701132d", "d": "苗-製造組"}, {"n": "馬拉里", "a": "Y7009", "h": "db5c52fdff49e03a691100ca3b26ed2f20ddd89994531f4c9a5b2a9a4c87c8c1", "d": "苗-製造組"}, {"n": "奧利", "a": "Y7010", "h": "25af7a6236b225f925a4f00bac46c218d8e725476c38c37d4e0c3f471e5d35e6", "d": "苗-製造組"}, {"n": "埃迪森", "a": "Y7011", "h": "453468ec8edf8c73b5cffbeaf8e11eb69b9f53fb8ea73dbe32a4e32b41a435c6", "d": "苗-儀電組"}, {"n": "艾伯特", "a": "Y7012", "h": "7ecf6f62ba120a99632a017628b416aa9b7d56026ae1ffe7480b5304be4235c0", "d": "苗-製造組"}, {"n": "沃爾特", "a": "Y7013", "h": "5b405e9bd826ada4e8361e6b4680750584ef44acf73c31fe95643f03e1cc89de", "d": "苗-技服組"}, {"n": "喬文", "a": "Y7014", "h": "31d29218b7c313be93c8fe1483a9d961bc3379f3a3c9e20a41624509bd70fead", "d": "Y7014"}, {"n": "肯尼", "a": "Y7015", "h": "48ba31ed66c0756fef7c5bb1fe2a38ea62d36bc3ac6cf8cab5a2854c5c1bb78d", "d": "苗-製造組"}, {"n": "傑瑞", "a": "Y7016", "h": "b4cfbb537284eb46be5b9480e9b5bc838ecb3fddef374ebbe3284522175ba577", "d": "苗-製造組"}, {"n": "丹佛", "a": "Y7017", "h": "a8fde2d9fb55861ddc0c3043e9729c68126f45a08f29337a8060324eea23ee35", "d": "苗-製造組"}];
+
+  // ══ 課程定義 ══
+  const COURSES = [
+    { id:'c01', title:'公司文化與組織介紹',       owner:'人資部', target:'全體員工', instructor:'人資部主管',   duration:30, level:'基礎', chapters:5,
+      thumb:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=225&fit=crop', videos:[] },
+    { id:'c02', title:'工地安全守則與 SOP',        owner:'人資部', target:'全體員工', instructor:'工安部主管',   duration:45, level:'基礎', chapters:7,
+      thumb:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=225&fit=crop', videos:[] },
+    { id:'c03', title:'薪資福利與請假規定',         owner:'人資部', target:'全體員工', instructor:'人資部',       duration:20, level:'基礎', chapters:4,
+      thumb:'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&h=225&fit=crop', videos:[] },
+    { id:'c04', title:'系統操作與設備使用',         owner:'管理部', target:'全體員工', instructor:'IT 部',        duration:25, level:'基礎', chapters:4,
+      thumb:'https://images.unsplash.com/photo-1560472355-536de3962603?w=400&h=225&fit=crop', videos:[] },
+    { id:'c05', title:'工程專案成本控管',           owner:'管理部', target:'管理部',   instructor:'財務經理',     duration:50, level:'中階', chapters:6,
+      thumb:'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=225&fit=crop', videos:[] },
+    { id:'c06', title:'內部講師費用報銷與簽核流程', owner:'人資部', target:'人資部',   instructor:'人資與財務部', duration:15, level:'基礎', chapters:3,
+      thumb:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=225&fit=crop', videos:[] },
+    { id:'c07', title:'請款不NG',                   owner:'財務部', target:'全體員工', instructor:'財務部主管',   duration:15, level:'基礎', chapters:1,
+      thumb:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=225&fit=crop',
+      videos:[ { chap:1, label:'1-1 課程介紹', youtube:'Zt9WYQwh4E0?si=FgPfuoufCvZaE7fz' } ] },
+  ];
+
+  // ══ 最新消息 ══
+  const NEWS = [
+    { date:'2026-05-21', badge:'NEW',  badgeClass:'badge-new',   text:'【財務部】請款不NG — 課程正式上架，全體員工請完成觀看' },
+    { date:'2026-05-15', badge:'上架', badgeClass:'badge-event', text:'【人資部】薪資福利與請假規定 — 課程正式上架，全體員工請完成觀看' },
+    { date:'2026-04-28', badge:'公告', badgeClass:'badge-info',  text:'學習平台正式啟用，歡迎同仁登入體驗並回饋意見' },
+  ];
+
+  // ══ 狀態變數 ══
+  let currentUser   = null;
+  let currentCourse = null;
+  let currentChap   = 1;
+  let playerTimer   = null;
+  let playerSeconds = 0;
+  let playerTotal   = 0;
+  let playerPlaying = false;
+
+  // ══ SHA-256 ══
+  async function sha256(msg) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+
+  // ══ LocalStorage 進度 ══
+  function progressKey(a) { return 'ylms_' + a; }
+  function loadProgress(a) {
+    try { return JSON.parse(localStorage.getItem(progressKey(a))) || {}; } catch { return {}; }
+  }
+  function saveProgress(a, d) { localStorage.setItem(progressKey(a), JSON.stringify(d)); }
+
+  // ══ 頁面切換 ══
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+    const t = document.getElementById(pageId + '-page');
+    if (t) {
+      t.style.display = pageId === 'login' ? 'grid' : 'flex';
+      if (pageId !== 'login') t.classList.add('active');
+    }
+    window.scrollTo(0,0);
+    if (pageId === 'home') refreshHomePage();
+  }
+
+  // ══ 登入 ══
+  async function doLogin() {
+    const account  = document.getElementById('login-id').value.trim();
+    const password = document.getElementById('login-pw').value;
+    const errDiv   = document.getElementById('login-error');
+    errDiv.style.display = 'none';
+    if (!account || !password) {
+      errDiv.innerText = '❌ 請輸入員工編號與密碼'; errDiv.style.display = 'block'; return;
+    }
+    const hash = await sha256(password);
+    const user = USERS.find(u => u.a === account && u.h === hash);
+    if (!user) {
+      errDiv.innerText = '❌ 帳號或密碼錯誤，請重新輸入';
+      errDiv.style.display = 'block';
+      document.getElementById('login-pw').value = ''; return;
+    }
+    currentUser = user;
+    ['nav-name','course-nav-name'].forEach(id => document.getElementById(id).innerText = user.n);
+    ['nav-dept','course-nav-dept'].forEach(id => document.getElementById(id).innerText = user.d);
+    ['avatar-char','course-avatar-char'].forEach(id => document.getElementById(id).innerText = user.n.charAt(0));
+    document.getElementById('welcome-name').innerText = user.n;
+    document.getElementById('welcome-dept-msg').innerText = user.d + ' ｜ 今天也繼續學習，一起讓永隆更強！';
+    showPage('home');
+  }
+
+  // ══ 登出 ══
+  function doLogout() {
+    currentUser = null;
+    document.getElementById('login-id').value = '';
+    document.getElementById('login-pw').value = '';
+    showPage('login');
+  }
+
+  // ══ 刷新首頁 ══
+  function refreshHomePage() {
+    if (!currentUser) return;
+    const prog = loadProgress(currentUser.a);
+    let done = 0, inprog = 0;
+    COURSES.forEach(c => {
+      const p = prog[c.id];
+      if (p && p.completed) done++;
+      else if (p && p.chapsDone > 0) inprog++;
+    });
+    const s0 = document.getElementById('stat-inprog');
+    const s1 = document.getElementById('stat-done');
+    if (s0) s0.innerText = inprog;
+    if (s1) s1.innerText = done;
+    renderNews();
+    renderCourses('all');
+    // 重設 tab 回全部
+    document.querySelectorAll('.course-tab').forEach(b => b.classList.remove('active'));
+    const first = document.querySelector('.course-tab');
+    if (first) first.classList.add('active');
+  }
+
+  // ══ 最新消息 ══
+  function renderNews() {
+    const grid = document.getElementById('news-grid');
+    if (!grid) return;
+    grid.innerHTML = NEWS.map(n => `
+      <div class="news-item">
+        <div class="news-date">${n.date}</div>
+        <div class="news-badge ${n.badgeClass}">${n.badge}</div>
+        <h4>${n.text}</h4>
+      </div>`).join('');
+  }
+
+  // ══ 課程卡片 ══
+  function renderCourses(filter) {
+    const grid = document.getElementById('courses-filter-grid');
+    if (!grid || !currentUser) return;
+    const prog = loadProgress(currentUser.a);
+    const lvCls = { '基礎':'tag-level-basic', '中階':'tag-level-mid', '進階':'tag-level-adv' };
+    grid.innerHTML = COURSES.map(c => {
+      const show = filter === 'all' || c.owner === filter || c.target === filter;
+      const p    = prog[c.id] || { chapsDone:0, completed:false };
+      const pct  = p.completed ? 100 : Math.round((p.chapsDone / c.chapters) * 100);
+      return `<div class="filter-course-card${show ? '' : ' hidden'}" onclick="openCourse('${c.id}')">
+        <div class="fcard-thumb">
+          <img src="${c.thumb}" alt="${c.title}" loading="lazy">
+          <div class="fcard-thumb-overlay">
+            <span class="fcard-tag ${lvCls[c.level]||'tag-level-basic'}">${c.level}</span>
+          </div>
+        </div>
+        <div class="fcard-body">
+          <div class="fcard-title">${c.title}</div>
+          <div class="fcard-tags">
+            <span class="fcard-tag tag-owner">📋 ${c.owner}</span>
+            <span class="fcard-tag tag-target">👥 ${c.target}</span>
+          </div>
+          <div class="fcard-meta">
+            <span>⏱ ${c.duration}分</span>
+            <span>📖 ${c.chapters}章</span>
+          </div>
+          <div class="fcard-progress">
+            <div class="fcard-progress-fill${p.completed?' done':''}" style="width:${pct}%"></div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // ══ Tab 篩選 ══
+  function filterCourses(filter, btn) {
+    document.querySelectorAll('.course-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCourses(filter);
+  }
+
+  // ══ 開啟課程 ══
+  function openCourse(courseId) {
+    const c = COURSES.find(x => x.id === courseId);
+    if (!c) return;
+    currentCourse = c;
+    currentChap   = 1;
+    playerPlaying = false;
+    clearInterval(playerTimer);
+    playerSeconds = 0;
+    playerTotal   = c.duration * 60;
+
+    document.getElementById('target-course-title').innerText   = c.title;
+    document.getElementById('target-course-dept').innerText    = '📁 ' + c.owner + ' 開課';
+    document.getElementById('target-instructor').innerText     = c.instructor;
+    document.getElementById('target-video-duration').innerText = '總長度：' + c.duration + ' 分鐘';
+    document.getElementById('target-course-level').innerText   = '🏷️ ' + c.level;
+
+    loadChapter(1);
+    renderChapterList();
+    showPage('course');
+  }
+
+  // ══ 載入章節（含 YouTube 切換）══
+  function loadChapter(chapNum) {
+    currentChap = chapNum;
+    const c         = currentCourse;
+    const chapData  = (c.videos || []).find(v => v.chap === chapNum);
+    const ytWrap    = document.getElementById('yt-player-wrap');
+    const fakePl    = document.getElementById('fake-player');
+    const ytCtrl    = document.getElementById('yt-controls');
+    const fakeCtrl  = document.getElementById('fake-controls');
+    const iframe    = document.getElementById('yt-iframe');
+
+    if (chapData && (chapData.drive || chapData.youtube)) {
+      // ── 影片模式（Drive 或 YouTube）──
+      if (chapData.drive) {
+        iframe.src = 'https://drive.google.com/file/d/' + chapData.drive + '/preview';
+      } else {
+        iframe.src = 'https://www.youtube.com/embed/' + chapData.youtube;
+      }
+      ytWrap.style.display   = 'block';
+      fakePl.style.display   = 'none';
+      ytCtrl.style.display   = 'flex';
+      fakeCtrl.style.display = 'none';
+      const label = chapData.label || ('第' + chapNum + '章');
+      document.getElementById('yt-chap-label').innerText   = label;
+      document.getElementById('target-video-title').innerText = '▶ ' + label;
+    } else {
+      // ── 假播放器模式 ──
+      iframe.src = '';
+      ytWrap.style.display   = 'none';
+      fakePl.style.display   = 'flex';
+      ytCtrl.style.display   = 'none';
+      fakeCtrl.style.display = 'flex';
+      document.getElementById('target-video-title').innerText = '正在播放：' + c.title + ' — 第' + chapNum + '章';
+      playerSeconds = 0;
+      updateFakePlayerUI();
+    }
+  }
+
+  // ══ 假播放器格式化 ══
+  function fmtTime(s) {
+    return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  }
+
+  // ══ 假播放器 UI ══
+  function updateFakePlayerUI() {
+    const prog = playerTotal > 0 ? playerSeconds / playerTotal : 0;
+    document.getElementById('progress-track-fill').style.width = (prog*100) + '%';
+    document.getElementById('time-current').innerText = fmtTime(playerSeconds);
+    document.getElementById('time-total').innerText   = fmtTime(playerTotal);
+    document.getElementById('play-pause-btn').innerText = playerPlaying ? '⏸' : '▶';
+    updateSidebarCircle();
+  }
+
+  // ══ 側邊欄進度圈 ══
+  function updateSidebarCircle() {
+    if (!currentUser || !currentCourse) return;
+    const prog = loadProgress(currentUser.a);
+    const cp   = prog[currentCourse.id] || { chapsDone:0, completed:false };
+    const pct  = cp.completed ? 1 : cp.chapsDone / currentCourse.chapters;
+    const dash = 163;
+    const circle = document.getElementById('sidebar-circle-fill');
+    if (circle) circle.style.strokeDashoffset = String(Math.round(dash * (1-pct)));
+    const pt = document.getElementById('sidebar-progress-percent');
+    const ct = document.getElementById('sidebar-chapters-count');
+    if (pt) pt.innerText = Math.round(pct*100) + '%';
+    if (ct) ct.innerText = cp.completed ? '已完成' : cp.chapsDone + ' / ' + currentCourse.chapters;
+  }
+
+  // ══ 播放 / 暫停（假播放器）══
+  function togglePlay() {
+    if (!currentCourse) return;
+    playerPlaying = !playerPlaying;
+    if (playerPlaying) {
+      playerTimer = setInterval(() => {
+        playerSeconds++;
+        updateFakePlayerUI();
+        const chapDur = Math.floor(playerTotal / currentCourse.chapters);
+        if (chapDur > 0 && playerSeconds % chapDur === 0) markChapterDone();
+        if (playerSeconds >= playerTotal) {
+          clearInterval(playerTimer); playerPlaying = false;
+          markCourseDone(); updateFakePlayerUI();
+        }
+      }, 1000);
+    } else {
+      clearInterval(playerTimer);
+    }
+    document.getElementById('play-pause-btn').innerText = playerPlaying ? '⏸' : '▶';
+  }
+
+  function skipToEnd() {
+    if (!currentCourse) return;
+    clearInterval(playerTimer); playerSeconds = playerTotal; playerPlaying = false;
+    markCourseDone(); updateFakePlayerUI();
+  }
+
+  // ══ 完成章節 ══
+  function markChapterDone() {
+    if (!currentUser || !currentCourse) return;
+    const prog = loadProgress(currentUser.a);
+    const cp   = prog[currentCourse.id] || { chapsDone:0, completed:false };
+    if (cp.chapsDone < currentCourse.chapters) {
+      cp.chapsDone++;
+      prog[currentCourse.id] = cp;
+      saveProgress(currentUser.a, prog);
+      renderChapterList();
+      updateSidebarCircle();
+    }
+  }
+
+  // ══ 手動完成（YouTube 用）══
+  function markChapterDoneManual() {
+    markChapterDone();
+    if (currentCourse && loadProgress(currentUser.a)[currentCourse.id]?.chapsDone >= currentCourse.chapters) {
+      markCourseDone();
+    }
+  }
+
+  // ══ 完成整門課 ══
+  function markCourseDone() {
+    if (!currentUser || !currentCourse) return;
+    const prog = loadProgress(currentUser.a);
+    prog[currentCourse.id] = { chapsDone: currentCourse.chapters, completed: true };
+    saveProgress(currentUser.a, prog);
+    renderChapterList(); updateSidebarCircle();
+    const ov = document.getElementById('complete-overlay');
+    if (ov) ov.style.display = 'flex';
+  }
+
+  // ══ 章節清單 ══
+  function renderChapterList() {
+    if (!currentUser || !currentCourse) return;
+    const prog = loadProgress(currentUser.a);
+    const cp   = prog[currentCourse.id] || { chapsDone:0, completed:false };
+    const list = document.getElementById('chapter-list-dynamic');
+    if (!list) return;
+    const names = ['核心概念與背景簡介','標準作業流程 SOP 拆解','常見錯誤與異常排除案例',
+                   '現場實務操作與注意事項','課後評量與思維總結','補充資料與延伸閱讀','實際案例演練'];
+    const c = currentCourse;
+    list.innerHTML = Array.from({length: c.chapters}, (_,i) => {
+      const chapNum  = i + 1;
+      const chapData = (c.videos||[]).find(v => v.chap === chapNum);
+      const label    = chapData ? chapData.label : ('第' + String(chapNum).padStart(2,'0') + '章：' + (names[i]||''));
+      const done     = cp.completed || i < cp.chapsDone;
+      const current  = !cp.completed && i === cp.chapsDone;
+      const cls      = done ? 'status-done' : (current ? 'status-current' : 'status-pending');
+      const ico      = done ? '✓' : (current ? '▶' : '○');
+      const dur      = fmtTime(Math.floor(c.duration * 60 / c.chapters));
+      return `<div class="chapter-item${current?' active':''}" onclick="loadChapter(${chapNum})" style="cursor:pointer;">
+        <div class="chapter-num">${String(chapNum).padStart(2,'0')}</div>
+        <div class="chapter-status ${cls}">${ico}</div>
+        <div class="chapter-info">
+          <div class="chapter-name">${label}</div>
+          <div class="chapter-dur">${dur}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // ══ 部門展開/收合 ══
+  function toggleDept(el) {
+    const body = el.nextElementSibling;
+    const arrow = el.querySelector('.dept-arrow');
+    const open = body.classList.toggle('open');
+    if (arrow) { arrow.classList.toggle('open', open); arrow.innerText = open ? '▲' : '▼'; }
+  }
+
+  // ══ 課程分頁切換 ══
+  function switchTab(btnEl, tabId) {
+    const panel = btnEl.closest('.course-info-panel');
+    panel.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    panel.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btnEl.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+  }
+
+  window.onload = function() { showPage('login'); };
+</script>
+</body>
+</html>
